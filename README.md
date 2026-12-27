@@ -8,7 +8,7 @@
 - Тесты: `cd web && node --test qa/*.test.cjs`.
 - Android: `cd android && ./build.sh` после настройки JDK и Android SDK 35. См. [android/README.md](android/README.md) и [android/SDK.md](android/SDK.md).
 
-[Описание интерфейса и учебной XP-методики](web/README.md).
+[Правила грейда, радар и аудит маршрута](web/README.md). В новой методике каждый этап и специализация проверяются отдельно. Общие упражнения CPU и ASIC дают XP один раз. После обновления XP и грейд могут снизиться при сохранении отметок.
 
 ## Данные и конфиденциальность
 

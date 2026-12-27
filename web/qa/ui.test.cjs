@@ -18,3 +18,55 @@ test("task editing and actual-minute accumulation persist after a cold launch an
 test("typed content remains inert, proof is not saved without evidence, bad import leaves state untouched",()=>{const a=app();const t=a.c.RTL_CATALOG.tasks[0];a.click("task",{id:t.id});a.submit("task-form",{status:"done",verified:"on",date:"2026-01-03"},{id:t.id});assert.equal(a.store.size,0);assert.match(a.nodes["#form-error"].textContent,/ссылку/);a.submit("custom-form",{title:'<b>test</b>',evidence:'<b>probe</b>',minutes:"15",week:"01",branch:"common",skill:"logic",url:"https://example.test/task"});assert.match(a.modal(),/&lt;b&gt;test&lt;\/b&gt;/);assert.doesNotMatch(a.modal(),/<b>test<\/b>/);const before=a.store.get("rtl-journey-progress-v1");assert.equal(a.c.importTrackerProgress('{"no":"bad"}'),false);assert.equal(a.store.get("rtl-journey-progress-v1"),before)});
 
 test("quick task toggle awards the correct XP per skill, undo subtracts it, grade survives every tab and reload",()=>{const a=app(),t=a.c.RTL_CATALOG.tasks.find(t=>t.branch==="common"&&!t.done&&!t.review),core=a.c.TraceCore,w=core.taskXP(t);a.nav("plan");a.click("tasktoggle",{id:t.id});assert.match(a.nodes["#grade-badge"].innerHTML,new RegExp((0+w)+" XP"));assert.equal(core.xpProfile(a.c.RTL_CATALOG,a.state()).skills[t.skill].xp,core.xpProfile(a.c.RTL_CATALOG,core.empty()).skills[t.skill].xp+w);assert.equal(a.state().tasks[t.id].status,"done");a.nav("journal");assert.match(a.nodes["#grade-badge"].innerHTML,new RegExp((0+w)+" XP"));const b=app(a.store.get(core.KEY));assert.match(b.nodes["#grade-badge"].innerHTML,new RegExp((0+w)+" XP"));b.click("tasktoggle",{id:t.id});assert.equal(b.state().tasks[t.id].status,"todo");assert.equal(b.state().tasks[t.id].completedAt,"");assert.match(b.nodes["#grade-badge"].innerHTML,/0 XP/);b.click("tasktoggle",{id:t.id});assert.match(b.nodes["#grade-badge"].innerHTML,new RegExp((0+w)+" XP"))});
+
+test("live route audit separates checkmarks from evidence and exposes the next available task",()=>{
+ const a=app(),id="task-0005";
+ a.click("tasktoggle",{id});a.click("audit");
+ assert.match(a.modal(),/1 \/ 36/);assert.match(a.modal(),/0 \/ 1</);
+ assert.match(a.modal(),/data-id="task-0006"/);assert.match(a.modal(),/34 ч 35 мин/);
+ assert.doesNotMatch(a.modal(),/Исторический аудит оценивал|\/10</);
+ a.click("close");a.click("task",{id});
+ a.submit("task-form",{status:"done",verified:"on",evidenceUrl:"https://example.test/1",evidenceNotes:"reset tested"},{id});
+ a.click("audit");assert.match(a.modal(),/1 \/ 1</);
+ a.click("grade");assert.match(a.modal(),/Этап 3 · 75%/);assert.match(a.modal(),/1 \/ 9/);
+});
+test("form reversal and a later unsolved review cannot restore stale XP or activity",()=>{
+ for(const status of ["todo","progress"]){
+  const a=app(),id="task-0005";
+  for(const next of ["done","review",status,"review"]){
+   a.click("task",{id});a.submit("task-form",{status:next},{id});
+   if(next==="review"&&a.state().tasks[id].completedAt)assert.match(a.nodes["#grade-badge"].innerHTML,/2 XP/);
+  }
+  assert.equal(a.state().tasks[id].completedAt,"");
+  assert.equal(a.c.TraceCore.activityDays(a.state()).size,0);
+  assert.match(a.nodes["#grade-badge"].innerHTML,/0 XP/);
+ }
+});
+test("re-mark after quick undo survives same-millisecond writes",()=>{
+ const a=app(),id="task-0005";
+ a.c.Date=class extends Date{static now(){return 1798372800000}};
+ a.click("quickdone",{id});a.click("quickundo");a.click("tasktoggle",{id});
+ assert.equal(a.state().tasks[id].status,"done");
+});
+test("global skill drill-down uses exact IDs without changing branch or including personal tasks",()=>{
+ const a=app();a.click("skilltasks",{key:"leadership"});a.nav("plan");
+ assert.match(a.main(),/2 задач </);assert.match(a.main(),/task-0425/);assert.match(a.main(),/task-0427/);
+ a.click("resetfilter");assert.match(a.main(),/316 задач </);assert.equal(a.store.size,0);
+});
+test("radar switches to checked XP independently from grade, bonus and completion",()=>{
+ const a=app();a.click("tasktoggle",{id:"task-0005"});
+ const label=()=>a.main().match(/<svg class="radar-figure"|aria-label="(?:Решённые задачи|Самопроверка) по навыкам: [^"]+"/)?.[0];
+ assert.match(label(),/ 2 из /);a.click("radarmode",{key:"proof"});
+ assert.match(label(),/Самопроверка/);assert.doesNotMatch(label(),/ 2 из /);
+ assert.match(a.nodes["#grade-badge"].innerHTML,/2 XP/);
+ a.click("radarmode",{key:"solved"});assert.match(label(),/ 2 из /);
+});
+test("paired CPU/ASIC copies show the true marginal award and keep separate marks",()=>{
+ const a=app();
+ a.click("tasktoggle",{id:"task-0293"});a.click("task",{id:"task-0294"});
+ assert.match(a.modal(),/Решено · \+0 XP/);
+ a.click("tasktoggle",{id:"task-0294"});
+ assert.match(a.nodes["#grade-badge"].innerHTML,/2 XP/);
+ a.click("tasktoggle",{id:"task-0293"});assert.match(a.nodes["#grade-badge"].innerHTML,/2 XP/);
+ a.click("tasktoggle",{id:"task-0294"});assert.match(a.nodes["#grade-badge"].innerHTML,/0 XP/);
+});

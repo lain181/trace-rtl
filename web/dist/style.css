@@ -27,3 +27,10 @@ h1,h2,h3,p,figure,dl{margin:0}h1,h2{font-family:var(--serif);font-weight:400;lin
 .work-title .work-meta{font-family:var(--sans);display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:none;letter-spacing:0;font-weight:400}.work-detail{color:var(--green);font-weight:700;white-space:nowrap;font-size:.81rem;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.work-title:hover .work-meta{text-decoration:none}.register-figure figcaption{font-size:.79rem}.register-legend.inactive>span{border:1px solid #d5d7ca}.grade-chip-copy strong{font-size:.89rem}.grade-chip-copy small{font-size:.79rem}
 @media(max-width:720px){.shell{padding-top:18px}.folio-heading{margin-bottom:10px}.folio-spread{padding-top:12px}.paper-progress{gap:5px}.register-figure{padding-top:7px}.next-work{padding-top:12px}.work-meta{font-size:.84rem;margin-top:8px}.work-head .eyebrow,.work-date{font-size:.82rem}.grade-chip-copy strong{font-size:.86rem}.grade-chip-copy small{font-size:.78rem}.register-figure figcaption{font-size:.77rem;gap:10px}.promotion{font-size:.82rem}.mobile-nav a{font-size:.78rem}}
 @media(max-width:350px){.grade-chip-copy strong{font-size:.8rem}.grade-chip-copy small{font-size:.75rem}.work-meta{font-size:.79rem}.work-detail{font-size:.77rem}.mobile-nav a{font-size:.75rem}}
+
+/* Longer audit labels must wrap inside narrow WebViews. */
+.audit-next{display:block;text-align:left;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+.xp-req{gap:10px;align-items:baseline}
+.xp-req span,.grade-ladder-row small{overflow-wrap:anywhere;min-width:0}
+.audit-score-grid strong{font-variant-numeric:tabular-nums}
+.grade-modal-hero{flex-wrap:wrap}
