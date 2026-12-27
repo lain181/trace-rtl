@@ -1,0 +1,16 @@
+# Private/user state and keys are never committed
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+*.pass
+*.log
+.env
+.env.*
+android/release/
+private/
+private-*
+*.local.json
+__pycache__/
+node_modules/

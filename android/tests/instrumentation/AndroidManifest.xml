@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="dev.rtlpath.tracker.smoke" android:versionCode="1" android:versionName="1">
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35"/>
+    <instrumentation android:name=".TraceSmoke" android:targetPackage="dev.rtlpath.tracker" android:label="TRACE UI and transfer smoke"/>
+    <application android:hasCode="true" android:allowBackup="false" android:label="TRACE QA"/>
+</manifest>

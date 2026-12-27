@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="TraceTheme" parent="@style/TraceBase">
+        <item name="android:windowSplashScreenBackground">@color/trace_shell</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_trace_foreground</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/trace_leaf</item>
+    </style>
+</resources>
