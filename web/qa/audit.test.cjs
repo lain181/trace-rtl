@@ -10,7 +10,8 @@ const byId=new Map(tasks.map(t=>[t.id,t])),short=C.coreTasks(c);
 const stages=c.audit.roadmap.stages.map(b=>b.steps.map(z=>byId.get(z.taskId)));
 const record={status:"done",updatedAt:"2026-12-27T09:00:00Z"};
 const mark=(s,ts)=>{for(const t of ts)s.tasks[t.id]={...record};return s};
-const profile=s=>C.xpProfile(c,s);
+// Isolate the workload rubric. checks.test.cjs exercises the combined grade.
+const profile=s=>C.planProfile(c,s);
 const common=()=>mark(C.empty(),tasks.filter(t=>!["asic","cpu"].includes(t.branch)));
 
 test("short path partitions all 36 IDs and combined prerequisites are acyclic",()=>{
@@ -115,7 +116,7 @@ test("out of order marks stay visible and reserve prerequisites remain reachable
 test("multi-skill credit is split, and malformed duplicate route references cannot inflate totals",()=>{
  const a={...tasks[0],skill:["sv","sv","logic"]};
  const data={tasks:[a,a],skills:c.skills,audit:{criticalRoute:[a.id,a.id,"absent"]}};
- const p=C.xpProfile(data,mark(C.empty(),[a]));
+ const p=C.planProfile(data,mark(C.empty(),[a]));
  assert.equal(p.route.core.total,1);assert.equal(p.xp,3);
  assert.equal(p.skills.sv.xp,1.5);assert.equal(p.skills.logic.xp,1.5);
  assert.equal(p.rank,1);
