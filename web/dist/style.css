@@ -35,19 +35,4 @@ h1,h2,h3,p,figure,dl{margin:0}h1,h2{font-family:var(--serif);font-weight:400;lin
 .audit-score-grid strong{font-variant-numeric:tabular-nums}
 .grade-modal-hero{flex-wrap:wrap}
 
-/* Local practice and automatically checked variants. */
-.case-row{display:flex;width:100%;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);text-align:left;color:var(--ink);font:inherit}
-.case-row span{min-width:0;overflow-wrap:anywhere;line-height:1.45}
-.case-row small,.case-row b{display:block}
-.case-row small{color:var(--quiet);font-size:.8rem;margin:3px 0}
-.case-row b{font-size:.93rem}
-.case-row strong,.role-modal-progress .case-row strong{font:700 .88rem var(--sans);white-space:nowrap;color:var(--green)}
-.case-row:hover,.case-row:focus-visible{background:var(--soft)}
-.case-home{margin:18px 0;border:1px solid var(--line);border-radius:8px;padding:10px 15px}
-.case-form .field{display:grid;gap:10px;margin-top:18px;line-height:1.6}
-.case-form .field span{font:500 .95rem/1.6 var(--sans);text-transform:none;letter-spacing:normal;color:var(--ink)}
-.case-form input{width:100%;padding:11px 12px;font-size:1rem}
-.case-form [role=alert]{color:#923f2c;margin:12px 0}
-.case-review article,.practice{border-top:1px solid var(--line);padding:16px 0 6px;margin-top:12px;overflow-wrap:anywhere}
-.case-review p,.practice p{margin:7px 0 12px;line-height:1.6;font-size:.95rem}
-.case-review b,.practice h3{color:var(--green)}
+.practice{margin:8px 0;overflow-wrap:anywhere}.practice p{margin:7px 0 12px;line-height:1.6;font-size:.95rem}.practice h3{color:var(--green)}
